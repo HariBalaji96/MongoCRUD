@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MongoDB CRUD Operations - Interactive Guide</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg
+        class="sun-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <svg
+        class="moon-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+
+    <div class="container">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-content">
+          <div class="logo">
+            <h1>MongoDB</h1>
+            <p>CRUD Guide</p>
+          </div>
+          <nav class="nav-menu">
+            <button class="nav-link active" data-section="introduction">
+              <span class="icon">📚</span> Introduction
+            </button>
+            <button class="nav-link" data-section="database">
+              <span class="icon">🗄️</span> Database Setup
+            </button>
+            <button class="nav-link" data-section="create">
+              <span class="icon">➕</span> Create (Insert)
+            </button>
+            <button class="nav-link" data-section="read">
+              <span class="icon">👁️</span> Read (Find)
+            </button>
+            <button class="nav-link" data-section="update">
+              <span class="icon">✏️</span> Update
+            </button>
+            <button class="nav-link" data-section="delete">
+              <span class="icon">🗑️</span> Delete
+            </button>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="main-header">
+          <h1>MongoDB CRUD Operations</h1>
+          <p class="subtitle">Interactive guide to managing data in MongoDB</p>
+        </header>
+
+        <!-- Introduction Section -->
+        <section id="introduction" class="content-section active">
+          <h2>Introduction to MongoDB CRUD Operations</h2>
+
+          <div class="card">
+            <h3>What is MongoDB?</h3>
+            <p>
+              MongoDB is a popular NoSQL database that stores data in JSON-like
+              documents. Unlike traditional relational databases, MongoDB
+              provides flexibility in data structure, making it ideal for modern
+              applications.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Understanding CRUD Operations</h3>
+            <p>
+              CRUD stands for
+              <strong>Create, Read, Update, and Delete</strong> - the four
+              fundamental operations for managing data:
+            </p>
+            <ul>
+              <li>
+                <strong>Create:</strong> Insert new documents into a collection
+              </li>
+              <li>
+                <strong>Read:</strong> Retrieve documents from a collection
+              </li>
+              <li><strong>Update:</strong> Modify existing documents</li>
+              <li>
+                <strong>Delete:</strong> Remove documents from a collection
+              </li>
+            </ul>
+          </div>
+
+          <div class="card feature-highlight">
+            <h3>💡 Key Benefits of MongoDB</h3>
+            <ul>
+              <li>Flexible schema - no need to define structure upfront</li>
+              <li>Scalability - horizontal scaling with sharding</li>
+              <li>Rich query language - powerful filtering and aggregation</li>
+              <li>JSON-like documents - familiar format for developers</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Database Section -->
+        <section id="database" class="content-section">
+          <h2>Database & Collection Setup</h2>
+
+          <div class="card">
+            <h3>Creating a Database</h3>
+            <p>
+              In MongoDB, databases are created implicitly when you first insert
+              data. However, you can explicitly use a database with the
+              following command:
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button class="copy-btn" data-code="use myuser_db">Copy</button>
+              </div>
+              <pre><code class="language-javascript">use myuser_db</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Creating a Collection</h3>
+            <p>
+              Collections are created automatically when you insert documents.
+              To explicitly create a collection with options:
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.createCollection("users")'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.createCollection("users")</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>With Validation Schema</h3>
+            <p>You can create collections with schema validation:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.createCollection("users", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      properties: {
+        name: { bsonType: "string" },
+        email: { bsonType: "string" },
+        age: { bsonType: "int" }
+      }
+    }
+  }
+})'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.createCollection("users", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      properties: {
+        name: { bsonType: "string" },
+        email: { bsonType: "string" },
+        age: { bsonType: "int" }
+      }
+    }
+  }
+})</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Create Section -->
+        <section id="create" class="content-section">
+          <h2>Create Documents (Insert)</h2>
+
+          <div class="card">
+            <h3>insertOne() - Insert Single Document</h3>
+            <p>
+              Insert a single document into a collection. Returns the inserted
+              document's ID.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.users.insertOne({
+  name: "Alice Johnson",
+  email: "alice@example.com",
+  age: 28,
+  status: "active"
+})'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.insertOne({
+  name: "Alice Johnson",
+  email: "alice@example.com",
+  age: 28,
+  status: "active"
+})</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>insertMany() - Insert Multiple Documents</h3>
+            <p>
+              Insert multiple documents at once. Useful for batch operations.
+            </p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.users.insertMany([
+  { name: "Bob Smith", email: "bob@example.com", age: 35, status: "active" },
+  { name: "Carol Davis", email: "carol@example.com", age: 29, status: "inactive" },
+  { name: "David Wilson", email: "david@example.com", age: 42, status: "active" }
+])'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.insertMany([
+  { name: "Bob Smith", email: "bob@example.com", age: 35, status: "active" },
+  { name: "Carol Davis", email: "carol@example.com", age: 29, status: "inactive" },
+  { name: "David Wilson", email: "david@example.com", age: 42, status: "active" }
+])</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>With Options</h3>
+            <p>Control insert behavior with options:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.users.insertOne(
+  { name: "Eve Taylor", email: "eve@example.com" },
+  { ordered: true }
+)'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.insertOne(
+  { name: "Eve Taylor", email: "eve@example.com" },
+  { ordered: true }
+)</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Read Section -->
+        <section id="read" class="content-section">
+          <h2>Read Documents (Find)</h2>
+
+          <div class="card">
+            <h3>find() - Retrieve All Documents</h3>
+            <p>Get all documents from a collection:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button class="copy-btn" data-code="db.users.find()">
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.find()</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>findOne() - Retrieve Single Document</h3>
+            <p>Get the first matching document:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.users.findOne({ status: "active" })'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.findOne({ status: "active" })</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>With Filter Conditions</h3>
+            <p>Query documents with specific conditions:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code="db.users.find({ age: { $gte: 30 } })"
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.find({ age: { $gte: 30 } })</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>With Projection</h3>
+            <p>Select specific fields from documents:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.users.find(
+  { status: "active" },
+  { name: 1, email: 1, _id: 0 }
+)'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.find(
+  { status: "active" },
+  { name: 1, email: 1, _id: 0 }
+)</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Common Query Operators</h3>
+            <table class="operators-table">
+              <thead>
+                <tr>
+                  <th>Operator</th>
+                  <th>Description</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>$eq</code></td>
+                  <td>Equal to</td>
+                  <td><code>{ age: { $eq: 25 } }</code></td>
+                </tr>
+                <tr>
+                  <td><code>$gt</code></td>
+                  <td>Greater than</td>
+                  <td><code>{ age: { $gt: 25 } }</code></td>
+                </tr>
+                <tr>
+                  <td><code>$gte</code></td>
+                  <td>Greater than or equal</td>
+                  <td><code>{ age: { $gte: 25 } }</code></td>
+                </tr>
+                <tr>
+                  <td><code>$lt</code></td>
+                  <td>Less than</td>
+                  <td><code>{ age: { $lt: 25 } }</code></td>
+                </tr>
+                <tr>
+                  <td><code>$in</code></td>
+                  <td>In array</td>
+                  <td>
+                    <code>{ status: { $in: ["active", "pending"] } }</code>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Update Section -->
+        <section id="update" class="content-section">
+          <h2>Update Documents</h2>
+
+          <div class="card">
+            <h3>updateOne() - Update Single Document</h3>
+            <p>Update the first matching document:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.users.updateOne(
+  { name: "Alice Johnson" },
+  { $set: { status: "inactive" } }
+)'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.updateOne(
+  { name: "Alice Johnson" },
+  { $set: { status: "inactive" } }
+)</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>updateMany() - Update Multiple Documents</h3>
+            <p>Update all matching documents:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.users.updateMany(
+  { age: { $lt: 30 } },
+  { $set: { category: "junior" } }
+)'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.updateMany(
+  { age: { $lt: 30 } },
+  { $set: { category: "junior" } }
+)</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Update Operators</h3>
+            <table class="operators-table">
+              <thead>
+                <tr>
+                  <th>Operator</th>
+                  <th>Description</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>$set</code></td>
+                  <td>Set field value</td>
+                  <td><code>{ $set: { age: 30 } }</code></td>
+                </tr>
+                <tr>
+                  <td><code>$inc</code></td>
+                  <td>Increment field</td>
+                  <td><code>{ $inc: { age: 1 } }</code></td>
+                </tr>
+                <tr>
+                  <td><code>$push</code></td>
+                  <td>Add to array</td>
+                  <td><code>{ $push: { tags: "vip" } }</code></td>
+                </tr>
+                <tr>
+                  <td><code>$unset</code></td>
+                  <td>Remove field</td>
+                  <td><code>{ $unset: { tempField: "" } }</code></td>
+                </tr>
+                <tr>
+                  <td><code>$mul</code></td>
+                  <td>Multiply field</td>
+                  <td><code>{ $mul: { price: 1.1 } }</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>Before & After Example</h3>
+            <div class="comparison">
+              <div class="comparison-item">
+                <h4>Before Update</h4>
+                <pre><code class="language-json">{
+  "_id": ObjectId("..."),
+  "name": "Alice Johnson",
+  "email": "alice@example.com",
+  "age": 28,
+  "status": "active"
+}</code></pre>
+              </div>
+              <div class="comparison-item">
+                <h4>After Update with $set</h4>
+                <pre><code class="language-json">{
+  "_id": ObjectId("..."),
+  "name": "Alice Johnson",
+  "email": "alice@example.com",
+  "age": 28,
+  "status": "inactive"
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Delete Section -->
+        <section id="delete" class="content-section">
+          <h2>Delete Documents</h2>
+
+          <div class="card">
+            <h3>deleteOne() - Delete Single Document</h3>
+            <p>Delete the first matching document:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.users.deleteOne({ name: "Alice Johnson" })'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.deleteOne({ name: "Alice Johnson" })</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>deleteMany() - Delete Multiple Documents</h3>
+            <p>Delete all matching documents:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code='db.users.deleteMany({ status: "inactive" })'
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.deleteMany({ status: "inactive" })</code></pre>
+            </div>
+          </div>
+
+          <div class="card alert alert-warning">
+            <h3>⚠️ Important: Be Careful with deleteMany()</h3>
+            <p>
+              Running <code>deleteMany({})</code> without a filter will delete
+              ALL documents in the collection. Always use filters to specify
+              exactly which documents to delete.
+            </p>
+            <div class="code-block">
+              <pre><code class="language-javascript">// ❌ DANGEROUS - Deletes all documents
+db.users.deleteMany({})
+
+// ✅ SAFE - Deletes only inactive users
+db.users.deleteMany({ status: "inactive" })</code></pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Conditional Deletion</h3>
+            <p>Delete documents that match specific conditions:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-label">MongoDB Shell</span>
+                <button
+                  class="copy-btn"
+                  data-code="db.users.deleteMany({ age: { $gt: 50 } })"
+                >
+                  Copy
+                </button>
+              </div>
+              <pre><code class="language-javascript">db.users.deleteMany({ age: { $gt: 50 } })</code></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
